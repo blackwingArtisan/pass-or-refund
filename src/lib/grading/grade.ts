@@ -12,7 +12,7 @@ import { answerAsShown, scoreItems, type Answers, type Rubric } from "./frozen/s
 import { mockGrade } from "./mock";
 import { graderSystemPrompt, graderUserPrompt } from "./prompt";
 
-/** FROZEN.md: kit role "smart", kit defaults otherwise, maxTokens 4000. */
+/** Sealed grader settings: kit role "smart", kit defaults otherwise, maxTokens 4000. */
 const GRADER = { model: "smart", maxTokens: 4000 } as const;
 
 /** One grade. `rubric` is the version the learner bought (or a creator's own), `course` its course text; the method is the same for every rubric. */

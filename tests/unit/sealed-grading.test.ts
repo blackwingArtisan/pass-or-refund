@@ -6,7 +6,7 @@ import { lessonForItem, rubric } from "@/lib/course/content";
 import { BAND_HIGH, BAND_LOW, isDecidedByFirstGrade, medianOfThree, outcomeOfFirstGrade, outcomeOfMedian } from "@/lib/grading/decide";
 import { promptFingerprint } from "@/lib/grading/frozen/prompts";
 
-/** The sealed method's files, hashed in spikes/grade/fresh-1/hashes/. Any change voids the result. */
+/** SHA-256 of each sealed method file, recorded when the method was frozen. Any change voids the result. */
 const SEALED: Record<string, string> = {
   "packet.ts": "a6314c46073d02a0d2c656e1395f54819ebbdfb22cbc900c80e685650d3a14a0",
   "prompts.ts": "fb613a0889a2ab76a1387c7c3795cada78e41b67d7b8e328ae525d062d7c1cfa",

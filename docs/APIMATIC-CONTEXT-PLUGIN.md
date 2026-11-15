@@ -1,6 +1,6 @@
 # APIMatic Context Plugin: what was built with it
 
-This app's Orders and refund code was written by Claude Code following the **PayPal Context Plugin** (the APIMatic-generated Markdown skills for the PayPal Server SDK, plugin version 0.1.0, TypeScript skills). The SDK is `@paypal/paypal-server-sdk` 2.5.0, pinned exactly. This file says what that covers and what it doesn't.
+This app's Orders and refund code was written following the **PayPal Context Plugin** (the APIMatic-generated Markdown skills for the PayPal Server SDK, plugin version 0.1.0, TypeScript skills). The SDK is `@paypal/paypal-server-sdk` 2.5.0, pinned exactly. This file says what that covers and what it doesn't.
 
 ## Built with the plugin
 
@@ -43,4 +43,4 @@ All of it is in one file, [`src/lib/paypal/server-sdk.ts`](../src/lib/paypal/ser
 ## Evidence
 
 - `tests/e2e/pass-or-refund.spec.ts` runs on the real sandbox through this client (`npm run test:e2e:sandbox`) and re-reads the order, capture and refund directly from PayPal's API.
-- `spikes/apimatic/` in the hackathon workspace has the first working sandbox call, which this code grew from. It isn't part of this repo.
+- [`tests/unit/server-sdk.test.ts`](../tests/unit/server-sdk.test.ts) runs every SDK call above through a stub HTTP adapter, with no network.

@@ -2,19 +2,19 @@ import { ArrowUpRight } from "lucide-react";
 import { SAMPLE_PASS_ID } from "@/lib/course/sample-ids";
 
 /**
- * The impact case, from round4/research/pass-or-refund.md. Every figure links to the page it came
- * from. Buyer accounts are anecdotes: they show a pattern recurs, not how often.
+ * The impact case. Every figure links to the page it came from. Buyer accounts are anecdotes:
+ * they show a pattern recurs, not how often.
  */
 const HEADLINE = {
   text: "A coding school advertised job placement of up to 86%. A US regulator found it was closer to half.",
-  source: { label: "CFPB on BloomTech, 17 Apr 2024", href: "https://www.consumerfinance.gov/about-us/newsroom/cfpb-takes-action-against-coding-boot-camp-bloomtech-and-ceo-austen-allred-for-deceiving-students-and-hiding-loan-costs/" },
+  source: { label: "CFPB, 17 Apr 2024", href: "https://www.consumerfinance.gov/about-us/newsroom/cfpb-takes-action-against-coding-boot-camp-bloomtech-and-ceo-austen-allred-for-deceiving-students-and-hiding-loan-costs/" },
 };
 
 const PAINS = [
   {
     title: "The seller is the only judge",
-    evidence: "A $5,997 course buyer asked for the guaranteed refund: “it was quickly DENIED”.",
-    source: { label: "Trustpilot, Sep 2026", href: "https://www.trustpilot.com/review/replaceyouruniversity.com" },
+    evidence: "That school's investor reports said about 50%. Its website, the one buyers saw, said up to 86%.",
+    source: HEADLINE.source,
     answer: "The refund rule is code, and every point quotes the learner's own answer.",
   },
   {
@@ -31,8 +31,8 @@ const PAINS = [
   },
   {
     title: "Good creators can't prove it",
-    evidence: "A creator with only a handful of refunds still offers them because “I don't wanna be called a scam”.",
-    source: { label: "Chaotic Creator, Mar 2026", href: "https://chaotic-creator.beehiiv.com/p/course-creation-mistakes-that-cost-me-20k" },
+    evidence: "A creator with only a handful of refunds still offers them, so buyers trust the course.",
+    source: { label: "Creator newsletter, Mar 2026", href: "https://chaotic-creator.beehiiv.com/p/course-creation-mistakes-that-cost-me-20k" },
     answer: "The cohort page shows pass rates, refunds and the lines learners miss, before anyone buys.",
   },
 ];

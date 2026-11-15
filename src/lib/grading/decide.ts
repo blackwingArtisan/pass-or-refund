@@ -1,5 +1,5 @@
 /**
- * The frozen decision rule, band(66,73; inner 69-70), from the sealed grading spike (FROZEN.md).
+ * The frozen decision rule, band(66,73; inner 69-70), as fixed by the sealed grading evaluation.
  * Grade once. Under 66 fails, over 73 passes. From 66 to 73, grade twice more and take the median:
  * 71 or more passes, 68 or less fails, and 69 or 70 goes to a person.
  *

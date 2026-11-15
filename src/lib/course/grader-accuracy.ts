@@ -1,6 +1,6 @@
 /**
- * The grader's sealed held-out result (TK-44 notes, 2026-11-01, set grade-fresh-1; spec in
- * spikes/grade/fresh-1/FROZEN.md). The method was frozen before these attempts were graded, and
+ * The grader's sealed held-out result (evaluation set grade-fresh-1, run 2026-11-01). The method
+ * was frozen before these attempts were graded, and
  * src/lib/grading/frozen/ is a byte copy of it (tests/unit/sealed-grading.test.ts checks the hashes).
  * Fixed figures, not computed here: changing the method voids them.
  */

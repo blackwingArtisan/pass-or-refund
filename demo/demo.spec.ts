@@ -30,8 +30,8 @@
  * drawer. They are all still in the app.
  *
  * The voiceover is separate from the captions: videos/voiceover.json is [{ shot, at, text }] with
- * `at` in seconds of the edited video (after demo-edit.json's parts are joined), for
- * round4/scripts/narrate.mjs. It starts at 0 s. Every number in it is read from the screen, each line
+ * `at` in seconds of the edited video (after demo-edit.json's parts are joined), for a separate
+ * narration step. It starts at 0 s. Every number in it is read from the screen, each line
  * fits before the next one at 15 characters (and 2.6 words) a second, and every narrated beat is on
  * screen 4 s or more (the take fails otherwise: trim the line, not the shot).
  * videos/demo-voiceover.txt lists the captions at their times. The take is 1280x800, scaled to 1920x1200 by the edit before a zoom crops it, and shows only

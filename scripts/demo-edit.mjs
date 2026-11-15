@@ -4,7 +4,7 @@
  * videos/demo-edit.json (written by demo/demo.spec.ts): the stretches of the main recording to
  * keep, with PayPal's checkout window (its own recording) spliced in where it opened. Drops the
  * grading waits, adds a silent audio track, scales to 1920x1200, and fails at 2:30 or longer. The
- * narration is laid on afterwards from videos/voiceover.json (round4/scripts/narrate.mjs).
+ * narration is laid on afterwards from videos/voiceover.json, in a separate step.
  * Needs ffmpeg + ffprobe (brew install ffmpeg).
  */
 import { execFileSync } from "node:child_process";
