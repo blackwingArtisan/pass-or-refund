@@ -95,19 +95,30 @@ All PayPal calls go to the **sandbox** (`https://api-m.sandbox.paypal.com`); the
 
 ## Architecture
 
-```
-Browser (Next.js 16 / React 19, Tailwind)
-  │  PayPal JS SDK v6 button ─────────────► PayPal sandbox checkout (buyer approval)
-  │  SSE /api/events (live timeline)
-  ▼
-Next.js route handlers (Node)
-  ├─ lib/course   enrollments, guarantee policy, purchase, attempts, refund, cohort results
-  ├─ lib/grading  sealed prompts and scoring, the decision band, mock verdicts
-  ├─ agents       refund agent; tools check_refund_policy, route_refund_to_review, capture_course_payment and refund_course_purchase (risk: money)
-  ├─ lib/agent    Guard: caps, approvals, idempotency, audit
-  ├─ lib/paypal   Server SDK client for Orders and Payments in sandbox, in-memory mock otherwise
-  ├─ lib/ai       Claude Sonnet 5.5 structured output; daily spend cap
-  └─ .data/       local JSON: enrollments, ledger, audit log, AI spend
+```mermaid
+flowchart LR
+  subgraph browser["Browser · Next.js 16, React 19, Tailwind"]
+    UI["Course pages and live timeline"]
+    BTN["PayPal JS SDK v6 button"]
+  end
+  BTN -->|"buyer approval"| CHECKOUT[("PayPal sandbox checkout")]
+  UI --> API
+  API -.->|"SSE /api/events"| UI
+  subgraph server["Next.js route handlers · Node"]
+    API["Route handlers"]
+    COURSE["lib/course<br/>enrollments · guarantee policy · purchase<br/>attempts · refund · cohort results"]
+    GRADING["lib/grading<br/>sealed prompts and scoring<br/>decision band · mock verdicts"]
+    AGENT["agents · refund agent<br/>check_refund_policy · route_refund_to_review<br/>capture_course_payment · refund_course_purchase"]
+    GUARD["lib/agent · Guard<br/>caps · approvals · idempotency · audit"]
+    PAYPAL["lib/paypal<br/>Server SDK for Orders and Payments<br/>sandbox, or in-memory mock"]
+    AI["lib/ai<br/>Claude Sonnet 5.5 structured output<br/>daily spend cap"]
+  end
+  API --> COURSE
+  COURSE --> GRADING --> AI
+  COURSE --> AGENT
+  AGENT -->|"risk: money"| GUARD --> PAYPAL --> PPAPI[("PayPal sandbox API")]
+  COURSE --> DATA[(".data/ local JSON<br/>enrollments · ledger · audit log · AI spend")]
+  GUARD --> DATA
 ```
 
 ## Run locally
