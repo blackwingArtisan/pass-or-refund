@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CircleAlert, Fingerprint, Send } from "lucide-react";
 import { showError } from "@/components/error-toast";
 import { useKit } from "@/components/kit/kit-provider";
 import { PageHeader } from "@/components/shell/app-shell";
 import { useToast } from "@/components/toast";
-import { Badge, Button, Card, CardBody, CardHeader, EmptyState, Field, SkeletonCard, Textarea } from "@/components/ui";
-import { formatCents, MAX_ANSWER_CHARS } from "@/lib/course/policy";
+import { Badge, Button, Card, CardBody, CardHeader, EmptyState, SkeletonCard } from "@/components/ui";
+import { formatCents } from "@/lib/course/policy";
 import { BuyBox } from "./course-screen";
 import { Guarantee } from "./guarantee";
 import { EarningsCard } from "./earnings-card";
+import { QuestionField } from "./question-field";
 import type { GradedAttempt } from "@/lib/course/types";
 import type { Rubric } from "@/lib/grading/frozen/score-items";
 
@@ -33,6 +34,33 @@ const VERDICT: Record<string, { label: string; tone: "success" | "warning" | "da
 
 const OUTCOME = { pass: "Passed", fail: "Not passed", review: "Goes to a person" } as const;
 
+/** For a visitor who arrives from a shared link with no context: what to do here, and what happens. */
+function HowItWorks({ questions }: { questions: number }) {
+  const steps = [
+    { title: questions === 1 ? "Answer the question" : `Answer ${questions} questions`, body: "No sign-up, and guessing is fine." },
+    { title: "Get graded in seconds", body: "Claude, an AI model, quotes your words for each point you earn." },
+    { title: "See your score", body: "Code adds up the points, and nothing you write is saved." },
+  ];
+  return (
+    <section aria-label="How it works" className="mb-6">
+      <ol data-testid="creator-how-it-works" className="grid gap-3 sm:grid-cols-3">
+        {steps.map((step, i) => (
+          <li key={step.title} className="flex gap-3 rounded-2xl border border-brand-200 bg-brand-50/60 px-4 py-3">
+            <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-brand-foreground">
+              {i + 1}
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-zinc-900">{step.title}</p>
+              <p className="mt-0.5 text-sm text-zinc-600">{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 text-xs text-zinc-500">A working demo on PayPal&rsquo;s test system, the sandbox. No real money moves.</p>
+    </section>
+  );
+}
+
 /** A creator's course at its shared link: the public rubric, its fingerprint, and a graded final check. */
 export function CreatorCourseScreen({ id }: { id: string }) {
   const { kitFetch } = useKit();
@@ -42,6 +70,7 @@ export function CreatorCourseScreen({ id }: { id: string }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<(GradedAttempt & { fingerprint: string }) | null>(null);
   const [grading, setGrading] = useState(false);
+  const resultCard = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let live = true;
@@ -52,6 +81,11 @@ export function CreatorCourseScreen({ id }: { id: string }) {
       live = false;
     };
   }, [id, kitFetch]);
+
+  // The score appears above the form, out of sight of the button that was just pressed.
+  useEffect(() => {
+    if (result) resultCard.current?.scrollIntoView({ block: "start" });
+  }, [result]);
 
   if (problem) return <EmptyState icon={<CircleAlert className="size-5" />} title="This course link doesn't work" description={problem} action={<Link href="/creator" className="text-sm font-medium text-brand underline">Set up a course</Link>} />;
   if (!course) return <SkeletonCard />;
@@ -73,11 +107,16 @@ export function CreatorCourseScreen({ id }: { id: string }) {
 
   return (
     <>
-      <PageHeader eyebrow="A creator's course" title={rubric.title} description={`${formatCents(course.priceCents)}, with the same refund guarantee as the sample course. Pass mark ${rubric.passMark} out of 100. Graded by the same sealed grader; code adds up the points.`} />
+      <PageHeader
+        eyebrow="Pass or Refund: online courses that pay you back if they don't teach you"
+        title={rubric.title}
+        description={`This is the page for a short ${formatCents(course.priceCents)} course. It ends with a written test that an AI grades: score ${rubric.passMark} out of 100 to pass, or fail twice and get a refund.`}
+      />
+      <HowItWorks questions={rubric.questions.length} />
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-6">
           {result && run ? (
-            <Card data-testid="creator-result">
+            <Card ref={resultCard} data-testid="creator-result" className="scroll-mt-20">
               <CardHeader
                 title={`${result.score} / 100`}
                 description={`Graded against the rubric with fingerprint ${grouped(result.fingerprint)}.`}
@@ -86,7 +125,9 @@ export function CreatorCourseScreen({ id }: { id: string }) {
               <CardBody className="space-y-4">
                 {rubric.questions.map((q, qi) => (
                   <div key={q.id}>
-                    <p className="text-sm font-semibold text-zinc-900">Question {qi + 1}</p>
+                    <p className="text-sm font-semibold text-zinc-900">
+                      {qi + 1}. {q.text}
+                    </p>
                     <ul className="mt-1.5 space-y-1.5">
                       {q.items.map((item) => {
                         const scored = run.items.find((s) => s.id === item.id);
@@ -110,16 +151,17 @@ export function CreatorCourseScreen({ id }: { id: string }) {
             </Card>
           ) : null}
           <Card id="final-check">
-            <CardHeader title="Try the final check" description="Practice before you buy: graded the same way, and nothing is saved. Buy the course to take it for real, under the guarantee." />
+            <CardHeader title="Try the test for free" description="It's graded exactly like the real one. Buyers take it after the lessons, with the refund guarantee behind it." />
             <CardBody className="space-y-5">
               {rubric.questions.map((q, qi) => (
-                <Field key={q.id} label={`Question ${qi + 1}`} hint={q.text} htmlFor={`cc-${q.id}`}>
-                  <Textarea id={`cc-${q.id}`} data-testid={`creator-answer-${q.id}`} rows={4} maxLength={MAX_ANSWER_CHARS} value={answers[q.id] ?? ""} disabled={grading} onChange={(e) => setAnswers((a) => ({ ...a, [q.id]: e.target.value }))} />
-                </Field>
+                <QuestionField key={q.id} id={`cc-${q.id}`} testId={`creator-answer-${q.id}`} number={qi + 1} text={q.text} points={q.points} value={answers[q.id] ?? ""} disabled={grading} onChange={(value) => setAnswers((a) => ({ ...a, [q.id]: value }))} />
               ))}
-              <Button data-testid="creator-submit" icon={<Send className="size-4" />} loading={grading} disabled={nothingWritten} onClick={submit}>
-                {grading ? "Grading your answers" : "Submit for grading"}
-              </Button>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button data-testid="creator-submit" icon={<Send className="size-4" />} loading={grading} disabled={nothingWritten} onClick={submit}>
+                  {grading ? "Grading your answers" : "Grade my answers"}
+                </Button>
+                {nothingWritten ? <span className="text-sm text-zinc-500">Write an answer to get a score.</span> : null}
+              </div>
             </CardBody>
           </Card>
         </div>

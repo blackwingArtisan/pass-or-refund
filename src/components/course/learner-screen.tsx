@@ -10,10 +10,10 @@ import type { ApiError } from "@/components/kit/kit-provider";
 import { useTimeline } from "@/components/kit/use-timeline";
 import { PageHeader } from "@/components/shell/app-shell";
 import { useToast } from "@/components/toast";
-import { Button, Card, CardBody, CardHeader, EmptyState, Field, SkeletonCard, Textarea } from "@/components/ui";
+import { Button, Card, CardBody, CardHeader, EmptyState, SkeletonCard } from "@/components/ui";
 import { learnerLineText } from "@/lib/course/contest-rules";
 import { course, lessonForItem, lessons } from "@/lib/course/content";
-import { ATTEMPT_GAP_HOURS, attemptComplete, countsTowardRefund, everyQuestionAnswered, FAILS_FOR_REFUND, formatCents, MAX_ANSWER_CHARS, MIN_POINTS_FOR_REFUND, missedItems } from "@/lib/course/policy";
+import { ATTEMPT_GAP_HOURS, attemptComplete, countsTowardRefund, everyQuestionAnswered, FAILS_FOR_REFUND, formatCents, MIN_POINTS_FOR_REFUND, missedItems } from "@/lib/course/policy";
 import { learnerSteps } from "@/lib/course/learner-steps";
 import { enrollmentChannel, isCourseStep } from "@/lib/course/scope";
 import { SAMPLE_PASS_ID } from "@/lib/course/sample-ids";
@@ -26,6 +26,7 @@ import { useCleanMode } from "./clean-mode";
 import { useJudgeMode } from "./judge-mode";
 import { GuaranteeStrip } from "./guarantee-strip";
 import { ProgressStrip } from "./progress-strip";
+import { QuestionField } from "./question-field";
 import { ContestLine, ContestStatus, RubricTerms } from "./rubric-receipt";
 
 const SAMPLE_BUTTONS: { id: SampleId; label: string }[] = [
@@ -93,17 +94,7 @@ function Quiz({ attemptNumber, grading, busy, problem, onSubmit }: { attemptNumb
           </div>
         ) : null}
         {shown.rubric.questions.map((question, index) => (
-          <Field key={question.id} label={`Question ${index + 1}`} hint={question.text} htmlFor={question.id}>
-            <Textarea
-              id={question.id}
-              data-testid={`answer-${question.id}`}
-              rows={4}
-              maxLength={MAX_ANSWER_CHARS}
-              value={answers[question.id] ?? ""}
-              disabled={grading}
-              onChange={(e) => setAnswers((current) => ({ ...current, [question.id]: e.target.value }))}
-            />
-          </Field>
+          <QuestionField key={question.id} id={question.id} testId={`answer-${question.id}`} number={index + 1} text={question.text} points={question.points} value={answers[question.id] ?? ""} disabled={grading} onChange={(value) => setAnswers((current) => ({ ...current, [question.id]: value }))} />
         ))}
         {nothingWritten || everyQuestionAnswered(answers, Object.keys(answers)) ? null : <p className="text-sm text-zinc-500">An attempt with a blank answer can&rsquo;t count toward a refund.</p>}
         {problem ? (
