@@ -141,19 +141,21 @@ function GraderAccuracy() {
 }
 
 /**
- * Judges play both sides: the learner on /course and the course team behind this passcode. It sits
+ * Visitors can play both sides: the learner on /course and the course team behind this passcode. It sits
  * below the fold, above the footer, so the hero says one thing; the hero keeps a small link here.
  */
 export function ForJudges() {
   return (
     <HideWhenClean>
-      <section id="judges" className="scroll-mt-16 border-t border-zinc-200/70 bg-white py-10">
+      <section id="build-details" className="scroll-mt-16 border-t border-zinc-200/70 bg-white py-10">
         <div data-testid="for-judges" className="mx-auto max-w-6xl px-4 text-sm text-zinc-700 sm:px-6">
+          {/* Links that were shared before the rename still land here. */}
+          <span id="judges" className="block scroll-mt-28" />
           <h2 className="flex items-center gap-2 text-base font-semibold text-zinc-900">
-            <KeyRound className="size-4 text-brand" /> For judges
+            <KeyRound className="size-4 text-brand" /> Build details
           </h2>
           <p className="mt-1 max-w-2xl">
-            Buy as a learner on <a href="/course" className="font-medium text-brand underline">the course page</a>, then approve the refund as the course team. To skip the typing, open <span className="font-medium text-zinc-900">For judges</span> at the bottom of the menu, turn on Judge shortcuts and pick a prepared answer.
+            Try both sides yourself. Buy as a learner on <a href="/course" className="font-medium text-brand underline">the course page</a>, then approve the refund as the course team. To skip the typing, open <span className="font-medium text-zinc-900">Build details</span> at the bottom of the menu, turn on Demo shortcuts and pick a prepared answer.
           </p>
           {/* One click to /team, signed in: the form carries the printed passcode. */}
           <form method="post" action="/api/team/judge" className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -281,8 +283,8 @@ export function Hero() {
           </p>
           <HideWhenClean>
             <p className="mt-2 text-sm">
-              <a href="#judges" data-testid="hero-judges-link" className="text-zinc-500 underline underline-offset-2 hover:text-zinc-900">
-                Judging? Start here
+              <a href="#build-details" data-testid="hero-judges-link" className="text-zinc-500 underline underline-offset-2 hover:text-zinc-900">
+                Build details: try both sides yourself
               </a>
             </p>
           </HideWhenClean>

@@ -171,7 +171,7 @@ async function expectAgentSummary(team: Locator) {
   if (!LIVE_AI) await expect(summary).toContainText(/Two complete fails \(\d+ and \d+\)/);
 }
 
-/** The course team passcode, read the way a judge reads it: from the For judges box on the home page. */
+/** The course team passcode, read the way a judge reads it: from the Build details box on the home page. */
 async function passcodeFromHome(request: APIRequestContext) {
   const html = await (await request.get("/")).text();
   const shown = /data-testid="team-passcode-shown"[^>]*>([^<]+)</.exec(html)?.[1];
@@ -295,7 +295,7 @@ test.describe("who sees what", () => {
     await expect(page.getByTestId("learner-limited")).toHaveCount(0);
   });
 
-  test("the course team view needs the passcode from the For judges box, and no API sends an email", async ({ page, request, browser }) => {
+  test("the course team view needs the passcode from the Build details box, and no API sends an email", async ({ page, request, browser }) => {
     const id = await buy(page, request, "Gita <i>Gate</i>", newEmail("Gita Gate"));
     await expect(page.getByText("Gita Gate").first()).toBeVisible();
 
@@ -351,7 +351,7 @@ test.describe("who sees what", () => {
 });
 
 test.describe("the course team in two clicks", () => {
-  test("the For judges button opens the course team view signed in, and a stranger still needs the passcode", { tag: "@live" }, async ({ browser }) => {
+  test("the Build details button opens the course team view signed in, and a stranger still needs the passcode", { tag: "@live" }, async ({ browser }) => {
     const baseURL = test.info().project.use.baseURL!;
     const judge = await browser.newContext({ baseURL, storageState: { cookies: testRunState(baseURL).cookies, origins: [] } });
     const page = await judge.newPage();
@@ -378,7 +378,7 @@ test.describe("the course team in two clicks", () => {
 });
 
 test.describe("the course team in one click", () => {
-  test("after two fails, one click on For judges opens /team on the approvals list with the refund at the top", { tag: "@live" }, async ({ page, request, browser }) => {
+  test("after two fails, one click on Build details opens /team on the approvals list with the refund at the top", { tag: "@live" }, async ({ page, request, browser }) => {
     if (process.env.E2E_BASE_URL) test.setTimeout(600_000); // real grading on the hosted site
     const id = await buy(page, request, "Jules Judge");
     await failTwice(page);
@@ -536,12 +536,12 @@ test.describe("the story on the first screen", () => {
     await page.getByTestId("certificate").screenshot({ path: "screenshots/sample-certificate.png" });
   });
 
-  test("prepared answers stay behind the Judge shortcuts switch until a judge turns it on", async ({ browser, request }) => {
+  test("prepared answers stay behind the Demo shortcuts switch until a judge turns it on", async ({ browser, request }) => {
     // A visitor with no shortcuts saved: only the test-run cookie.
     const visitor = await browser.newContext({ storageState: { cookies: testRunState(test.info().project.use.baseURL!).cookies, origins: [] } });
     const page = await visitor.newPage();
     await page.goto("/");
-    await expect(page.getByTestId("for-judges")).toContainText("Judge shortcuts");
+    await expect(page.getByTestId("for-judges")).toContainText("Demo shortcuts");
     await buy(page, request, "Juno Judge");
     const toggle = page.getByTestId("judge-toggle");
     await expect(toggle).toBeHidden();
@@ -592,10 +592,10 @@ test.describe("the story on the first screen", () => {
     void id;
   });
 
-  test("learner and creator screens show only the product: judge tools wait in one For judges menu, and clean mode hides it", { tag: "@live" }, async ({ browser, request }) => {
+  test("learner and creator screens show only the product: judge tools wait in one Build details menu, and clean mode hides it", { tag: "@live" }, async ({ browser, request }) => {
     const baseURL = test.info().project.use.baseURL!;
     // The activity timeline keeps its per-call PayPal and AI labels: that is the product's evidence, not judge chrome.
-    const chrome = /recorded verdicts|Judge shortcuts|prepared example|\$\d+\.\d+ \/ \$\d/;
+    const chrome = /recorded verdicts|Demo shortcuts|prepared example|\$\d+\.\d+ \/ \$\d/;
     // A visitor with nothing saved: only the test-run cookie.
     const visitor = await browser.newContext({ baseURL, storageState: { cookies: testRunState(baseURL).cookies, origins: [] } });
     const page = await visitor.newPage();
@@ -620,7 +620,7 @@ test.describe("the story on the first screen", () => {
     const { cookies } = await visitor.storageState();
     await visitor.close();
 
-    // Clean mode, as the demo records it: no For judges menu or box, no prepared answers, even with shortcuts saved.
+    // Clean mode, as the demo records it: no Build details menu or box, no prepared answers, even with shortcuts saved.
     const clean = await browser.newContext({
       baseURL,
       storageState: { cookies, origins: [{ origin: new URL(baseURL).origin, localStorage: [{ name: "por_clean", value: "1" }, { name: "por_judge", value: "1" }] }] },
@@ -1075,7 +1075,7 @@ test.describe("mock-safe flows", () => {
     await expect(page.getByRole("main").getByTestId("cohort-fix-first")).toContainText(api.items[0].item);
   });
 
-  test("the landing hero says one thing: the For judges box sits below the fold, a small hero link jumps to it", { tag: "@live" }, async ({ page }) => {
+  test("the landing hero says one thing: the Build details box sits below the fold, a small hero link jumps to it", { tag: "@live" }, async ({ page }) => {
     for (const viewport of [
       { width: 390, height: 844 },
       { width: 1280, height: 900 },
@@ -1086,11 +1086,11 @@ test.describe("mock-safe flows", () => {
       await expect(judges).toContainText("Open the course team view");
       // Not in the hero: well below the first screen.
       const top = await judges.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-      expect(top, `For judges below the fold at ${viewport.width}`).toBeGreaterThan(viewport.height * 1.5);
+      expect(top, `Build details below the fold at ${viewport.width}`).toBeGreaterThan(viewport.height * 1.5);
       await expect(page.getByTestId("hero-title").locator("xpath=ancestor::section[1]").getByTestId("team-passcode-shown")).toHaveCount(0);
       await page.screenshot({ path: `screenshots/landing-hero-${viewport.width}.png` });
       await page.getByTestId("hero-judges-link").click();
-      await expect(page).toHaveURL(/#judges$/);
+      await expect(page).toHaveURL(/#build-details$/);
       await expect(judges.getByTestId("open-team-view")).toBeInViewport();
       await judges.screenshot({ path: `screenshots/landing-judges-${viewport.width}.png` });
     }
@@ -2147,7 +2147,7 @@ test.describe("mock-safe flows", () => {
 
   test("/team states its access rule", { tag: "@live" }, async ({ page }) => {
     await page.goto("/team");
-    await expect(page.getByTestId("team-access-rule")).toContainText("behind a passcode that is printed for judges");
+    await expect(page.getByTestId("team-access-rule")).toContainText("behind a passcode that is printed on the home page");
     await expect(page.getByTestId("team-access-rule")).toContainText("no real money can move");
   });
 

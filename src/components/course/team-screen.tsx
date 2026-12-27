@@ -344,7 +344,7 @@ export function TeamScreen() {
           ) : null}
           <p data-testid="team-access-rule" className="flex items-start gap-2 rounded-lg bg-zinc-50 px-3 py-2 text-sm text-zinc-700">
             <ShieldAlert className="mt-0.5 size-4 shrink-0 text-zinc-500" />
-            <span>This page sits behind a passcode that is printed for judges on the home page, so judges can approve a refund without an account. Learners&rsquo; emails never reach it. This app only runs on PayPal&rsquo;s sandbox, so no real money can move. A real course would use staff logins instead.</span>
+            <span>This page sits behind a passcode that is printed on the home page, so anyone trying the demo can approve a refund without an account. Learners&rsquo; emails never reach it. This app only runs on PayPal&rsquo;s sandbox, so no real money can move. A real course would use staff logins instead.</span>
           </p>
         </div>
         <div className="min-w-0 lg:sticky lg:top-6 lg:self-start">

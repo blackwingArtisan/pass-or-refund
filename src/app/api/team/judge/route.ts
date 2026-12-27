@@ -2,7 +2,7 @@ import { passcodeMatches, teamCookie } from "@/lib/course/team-access";
 import { route } from "@/lib/http";
 
 /**
- * The "Open the course team view" button in the home page's For judges box. A plain form post
+ * The "Open the course team view" button in the home page's Build details box. A plain form post
  * with the printed passcode: it signs this browser in as the course team and lands on /team, so a
  * judge gets there in one click. A POST, so a crawler following links never signs in. Anyone
  * else still needs the passcode for /api/team, as before.

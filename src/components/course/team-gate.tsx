@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/shell/app-shell";
 import { Button, Card, CardBody, Field, Input, SkeletonCard } from "@/components/ui";
 
 /**
- * The course team's pages ask for the passcode once. It's printed in the For judges box on the
+ * The course team's pages ask for the passcode once. It's printed in the Build details box on the
  * home page; the server keeps the browser signed in with a cookie for a week.
  */
 export function TeamGate({ title, children }: { title: string; children: ReactNode }) {
@@ -53,7 +53,7 @@ export function TeamGate({ title, children }: { title: string; children: ReactNo
             <p className="flex items-center gap-2 font-medium text-zinc-900">
               <LockKeyhole className="size-4 text-brand" /> Enter the course team passcode
             </p>
-            <Field label="Passcode" htmlFor="team-passcode" error={error || undefined} hint={<>Judging? It&rsquo;s in the For judges box on <Link href="/#judges" className="underline">the home page</Link>.</>}>
+            <Field label="Passcode" htmlFor="team-passcode" error={error || undefined} hint={<>It&rsquo;s in the Build details box on <Link href="/#build-details" className="underline">the home page</Link>.</>}>
               <Input id="team-passcode" data-testid="team-passcode" autoComplete="off" value={passcode} maxLength={100} onChange={(e) => setPasscode(e.target.value)} />
             </Field>
             <Button type="submit" loading={busy} disabled={!passcode.trim()} data-testid="team-passcode-submit">

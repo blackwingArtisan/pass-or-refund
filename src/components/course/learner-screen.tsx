@@ -80,7 +80,7 @@ function Quiz({ attemptNumber, grading, busy, problem, onSubmit }: { attemptNumb
     <Card id="final-check">
       <CardHeader title={attemptNumber === 1 ? "Final check" : `Final check, attempt ${attemptNumber}`} description={shown.sample ? `Four questions, 25 points each. Write in your own words. Pass mark ${shown.passMark}.` : `${asked} ${asked === 1 ? "question" : "questions"}, 100 points in all. Write in your own words. Pass mark ${shown.passMark}.`} />
       <CardBody className="space-y-5">
-        {/* Prepared answers, only after a judge turns on Judge shortcuts in the For judges menu. */}
+        {/* Prepared answers, only after a judge turns on Demo shortcuts in the Build details menu. */}
         {judge && !clean && shown.sample ? (
           <div data-testid="sample-buttons" className="rounded-lg bg-zinc-50 px-3 py-2.5">
             <p className="text-xs text-zinc-600">Fill all four answers with a prepared example, then submit it or edit it first.</p>
@@ -127,7 +127,7 @@ function NextAttempt({ opensAt, attemptNumber, onSkip }: { opensAt: string; atte
           <Button size="sm" variant="secondary" icon={<TimerReset className="size-4" />} onClick={onSkip} data-testid="skip-wait">
             Skip the wait (demo)
           </Button>
-          <p className="text-xs text-zinc-500">Here so judges can try a second attempt right now. A real course wouldn&rsquo;t have this button.</p>
+          <p className="text-xs text-zinc-500">Here so you can try a second attempt right now. A real course wouldn&rsquo;t have this button.</p>
         </div>
       </CardBody>
     </Card>

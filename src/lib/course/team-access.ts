@@ -35,7 +35,7 @@ export function isTeam(req: NextRequest): boolean {
 }
 
 export function requireTeam(req: NextRequest): void {
-  if (!isTeam(req)) throw new HttpError(401, "Enter the course team passcode first. It's in the For judges box on the home page.", "team_only");
+  if (!isTeam(req)) throw new HttpError(401, "Enter the course team passcode first. It's in the Build details box on the home page.", "team_only");
 }
 
 export function isTestRun(req: NextRequest): boolean {

@@ -49,7 +49,7 @@ export function JudgeToggle({ on, onChange }: { on: boolean; onChange: (on: bool
       >
         <span className={`inline-block size-4 rounded-full bg-white shadow transition-transform ${on ? "translate-x-4.5" : "translate-x-0.5"}`} />
       </button>
-      Judge shortcuts
+      Demo shortcuts
     </label>
   );
 }

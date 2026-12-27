@@ -35,7 +35,7 @@
  * fits before the next one at 15 characters (and 2.6 words) a second, and every narrated beat is on
  * screen 4 s or more (the take fails otherwise: trim the line, not the shot).
  * videos/demo-voiceover.txt lists the captions at their times. The take is 1280x800, scaled to 1920x1200 by the edit before a zoom crops it, and shows only
- * the learner and creator screens: DEMO_CLEAN (on unless DEMO_CLEAN=0) hides the For judges menu.
+ * the learner and creator screens: DEMO_CLEAN (on unless DEMO_CLEAN=0) hides the Build details menu.
  *
  * Modes: the script reads /api/kit/status and words its captions and voiceover to match, so a
  * replayed grade is never credited to Claude. DEMO_REQUIRE_LIVE=1 fails the run if any recorded
